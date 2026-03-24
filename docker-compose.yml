@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  typescript-dev-container:
+    # Dockerfileがあるディレクトリを指定してビルド
+    build:
+      dockerfile: Dockerfile
+      context: .
+      args:
+        - USERNAME=${USERNAME:-dev-user}
+    container_name: typescript-dev-container
+    # ホストのカレントディレクトリをコンテナの/workspaceにマウント
+    # これにより、ホストで編集したコードがコンテナに即時反映される
+    volumes:
+      - .:/workspace
+    stdin_open: true
+    tty: true
